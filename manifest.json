@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "LINKORA",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "LINKORA",
+  "start_url": "/",
+  "theme_color": "#6a37de",
+  "id": "/",
+  "description": "LINKORA is an open marketplace where everyone can buy and sell products easily."
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b75"><link rel="manifest" href="manifest.webmanifest">
+<title>LINKORA Marketplace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#123b75;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:26px}header small{display:block;margin-top:5px}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#dcecff,#fff);padding:25px;border-radius:16px;margin-bottom:18px}
+.hero h2{margin:0 0 8px;color:#123b75}.search{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:10px;font-size:16px;margin:12px 0}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.cat{background:white;border:1px solid #e0e5ee;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-weight:bold}
+.cat span{display:block;font-size:28px;margin-bottom:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:9px;padding:12px 16px;background:#1559a8;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e5edf8;color:#123b75}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.product{background:white;border-radius:12px;padding:14px;border:1px solid #e1e6ef}
+.product .pic{font-size:45px;background:#f0f4fa;text-align:center;padding:18px;border-radius:10px}
+.product h3{margin:10px 0 5px}.muted{color:#667085;font-size:13px}
+footer{text-align:center;padding:25px;color:#667085}
+#form{display:none;background:white;padding:16px;border-radius:12px;margin:15px 0}
+#form input,#form textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd3df;border-radius:8px}
+</style></head>
+<body>
+<header><div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div><strong>Marketplace</strong></header>
+<main>
+<section class="hero"><h2>Welcome to LINKORA</h2><p>Discover products and contact sellers directly.</p><p class="muted">Browsing is free. Seller membership can be connected later.</p></section>
+<input id="search" class="search" placeholder="Search products..." oninput="render()">
+<h2>Shop by category</h2><section class="categories" id="cats"></section>
+<div class="actions"><button onclick="document.getElementById('form').style.display='block'">＋ Post a product (demo)</button><button class="secondary" onclick="showAll()">All products</button></div>
+<section id="form"><h3>Demo product listing</h3><input id="pname" placeholder="Product name"><input id="price" placeholder="Price (₹)"><input id="seller" placeholder="Seller WhatsApp number"><textarea id="desc" placeholder="Description"></textarea><button onclick="addProduct()">Save demo listing</button></section>
+<h2>Products</h2><section class="products" id="products"></section>
+</main><footer>LINKORA demo prototype · Real accounts, shared listings and UPI payments are not connected yet.</footer>
+<script>
+const categories=[["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Furniture","🛋️"],["Vehicles","🚗"],["Groceries","🛒"],["Beauty","💄"],["Books","📚"],["Sports & Toys","⚽"]];
+let selected="All";
+let products=[
+{name:"Smartphone",price:"₹8,999",cat:"Mobiles",desc:"Example product listing",seller:""},
+{name:"Headphones",price:"₹1,299",cat:"Electronics",desc:"Example product listing",seller:""},
+{name:"Casual Shirt",price:"₹599",cat:"Fashion",desc:"Example product listing",seller:""},
+{name:"Study Table",price:"₹2,499",cat:"Furniture",desc:"Example product listing",seller:""},
+{name:"Grocery Pack",price:"₹499",cat:"Groceries",desc:"Example product listing",seller:""}
+];
+function drawCats(){document.getElementById("cats").innerHTML=categories.map(([n,e])=>`<div class="cat" onclick="filter('${n}')"><span>${e}</span>${n}</div>`).join("")}
+function filter(c){selected=c;render()}
+function showAll(){selected="All";render()}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(selected==="All"||p.cat===selected)&&(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="pic">${(categories.find(c=>c[0]===p.cat)||["","🛍️"])[1]}</div><h3>${p.name}</h3><b>${p.price}</b><p class="muted">${p.cat} · ${p.desc}</p>${p.seller?`<a href="https://wa.me/${p.seller.replace(/\\D/g,'')}">Contact seller on WhatsApp</a>`:"<span class='muted'>Sample listing</span>"}</article>`).join("")||"<p>No products found.</p>"}
+function addProduct(){let n=document.getElementById("pname").value;if(!n)return alert("Enter a product name");products.unshift({name:n,price:document.getElementById("price").value||"Ask seller",cat:selected==="All"?"Electronics":selected,desc:document.getElementById("desc").value,seller:document.getElementById("seller").value});document.getElementById("form").style.display="none";render();alert("Demo listing added on this device only.")}
+drawCats();render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script></body></html>

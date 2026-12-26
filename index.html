@@ -23,7 +23,7 @@ button.secondary{background:#e5edf8;color:#123b75}
 .product h3{margin:10px 0 5px}.muted{color:#667085;font-size:13px}.product-actions{display:flex;gap:8px;margin-top:12px}.product-actions button{flex:1;padding:10px 8px}.product-actions .delete{background:#b42318}
 footer{text-align:center;padding:25px;color:#667085}
 #form{display:none;background:white;padding:16px;border-radius:12px;margin:15px 0}
-#form input,#form textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd3df;border-radius:8px}
+#form input,#form textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd3df;border-radius:8px}.product-media{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px}.upload-note{font-size:12px;color:#667085;margin:2px 0 10px}
 </style></head>
 <body>
 <header><div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div><strong>Marketplace</strong></header>
@@ -32,7 +32,7 @@ footer{text-align:center;padding:25px;color:#667085}
 <input id="search" class="search" placeholder="Search products..." oninput="render()">
 <h2>Shop by category</h2><section class="categories" id="cats"></section>
 <div class="actions"><button onclick="openForm()">＋ Post a product (demo)</button><button class="secondary" onclick="showAll()">All products</button></div>
-<section id="form"><h3>Demo product listing</h3><input id="pname" placeholder="Product name"><input id="price" placeholder="Price (₹)"><input id="seller" placeholder="Seller WhatsApp number"><textarea id="desc" placeholder="Description"></textarea><button onclick="addProduct()">Save demo listing</button></section>
+<section id="form"><h3>Demo product listing</h3><input id="pname" placeholder="Product name"><input id="price" placeholder="Price (₹)"><input id="seller" placeholder="Seller WhatsApp number"><textarea id="desc" placeholder="Description"></textarea><label for="media">Product photo or video</label><input id="media" type="file" accept="image/*,video/*"><p class="upload-note">Choose one photo (up to 10 MB) or video (up to 20 MB). This demo stores files on this device only; larger files may exceed browser storage.</p><button onclick="addProduct()">Save demo listing</button></section>
 <h2>Products</h2><section class="products" id="products"></section>
 </main><footer>LINKORA demo prototype · Real accounts, shared listings and UPI payments are not connected yet.</footer>
 <script>
@@ -64,12 +64,13 @@ function render(){
     const icon=(categories.find(c=>c[0]===p.cat)||["","🛍️"])[1];
     const phone=String(p.seller||"").replace(/\D/g,"");
     const whatsapp=phone ? (phone.length===10 ? "91"+phone : phone) : "";
-    return `<article class="product"><div class="pic">${icon}</div><h3>${escapeHTML(p.name)}</h3><b>${escapeHTML(p.price||"Ask seller")}</b><p class="muted">${escapeHTML(p.cat||"Other")} · ${escapeHTML(p.desc||"")}</p>${whatsapp?`<a href="https://wa.me/${whatsapp}" target="_blank" rel="noopener">Contact seller on WhatsApp</a>`:"<span class='muted'>Sample listing · Add seller WhatsApp number</span>"}<div class="product-actions"><button type="button" onclick="editProduct(${p._index})">Edit</button><button type="button" class="delete" onclick="deleteProduct(${p._index})">Delete</button></div></article>`;
+    const mediaMarkup=p.media?(p.mediaType==="video"?`<video class="product-media" src="${p.media}" controls playsinline></video>`:`<img class="product-media" src="${p.media}" alt="Product photo">`):`<div class="pic">${icon}</div>`;
+    return `<article class="product">${mediaMarkup}<h3>${escapeHTML(p.name)}</h3><b>${escapeHTML(p.price||"Ask seller")}</b><p class="muted">${escapeHTML(p.cat||"Other")} · ${escapeHTML(p.desc||"")}</p>${whatsapp?`<a href="https://wa.me/${whatsapp}" target="_blank" rel="noopener">Contact seller on WhatsApp</a>`:"<span class='muted'>Sample listing · Add seller WhatsApp number</span>"}<div class="product-actions"><button type="button" onclick="editProduct(${p._index})">Edit</button><button type="button" class="delete" onclick="deleteProduct(${p._index})">Delete</button></div></article>`;
   }).join("")||"<p>No products found.</p>";
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function openForm(){document.getElementById("form").style.display="block";document.getElementById("form").scrollIntoView({behavior:"smooth"});}
-function clearForm(){["pname","price","seller","desc"].forEach(id=>document.getElementById(id).value="");editingIndex=null;document.querySelector("#form h3").textContent="Demo product listing";document.querySelector("#form button").textContent="Save demo listing";}
+function clearForm(){["pname","price","seller","desc","media"].forEach(id=>document.getElementById(id).value="");editingIndex=null;document.querySelector("#form h3").textContent="Demo product listing";document.querySelector("#form button").textContent="Save demo listing";}
 function editProduct(index){
   const p=products[index]; if(!p)return;
   editingIndex=index;
@@ -85,13 +86,26 @@ function deleteProduct(index){
   if(!confirm("Delete this product listing?"))return;
   products.splice(index,1);saveProducts();render();
 }
-function addProduct(){
+async function addProduct(){
   let n=document.getElementById("pname").value.trim();
   if(!n)return alert("Enter a product name");
+  const file=document.getElementById("media").files[0];
+  if(file && file.type.startsWith("image/") && file.size>10*1024*1024)return alert("Please choose a photo smaller than 10 MB.");
+  if(file && file.type.startsWith("video/") && file.size>20*1024*1024)return alert("Please choose a video smaller than 20 MB.");
+  if(file && !file.type.startsWith("image/") && !file.type.startsWith("video/"))return alert("Choose an image or video file.");
+  let media=null, mediaType=null;
+  if(file){
+    media=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
+    });
+    mediaType=file.type.startsWith("video/")?"video":"image";
+  }
   const isEditing=editingIndex!==null;
-  const item={name:n,price:document.getElementById("price").value.trim()||"Ask seller",cat:isEditing?(products[editingIndex].cat||"Electronics"):(selected==="All"?"Electronics":selected),desc:document.getElementById("desc").value.trim(),seller:document.getElementById("seller").value.trim()};
+  const old=isEditing?products[editingIndex]:{};
+  const item={name:n,price:document.getElementById("price").value.trim()||"Ask seller",cat:isEditing?(old.cat||"Electronics"):(selected==="All"?"Electronics":selected),desc:document.getElementById("desc").value.trim(),seller:document.getElementById("seller").value.trim(),media:media||old.media||"",mediaType:mediaType||old.mediaType||""};
   if(isEditing){products[editingIndex]=item;}else{products.unshift(item);}
-  saveProducts();clearForm();document.getElementById("form").style.display="none";render();
+  try{saveProducts();}catch(e){return alert("This photo/video is too large for this browser's storage. Please choose a smaller file.");}
+  clearForm();document.getElementById("form").style.display="none";render();
   alert(isEditing?"Product updated on this device only.":"Demo listing added on this device only.");
 }
 drawCats();render();

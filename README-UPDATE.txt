@@ -1,7 +1,10 @@
-LINKORA Edit/Delete update
+LINKORA photo/video size update
 
-Replace the existing index.html in the ROOT of your GitHub repository with this updated index.html.
-Do not delete or replace manifest.webmanifest, sw.js, or linkora-icon.svg.
-Commit the change, then refresh the LINKORA website.
+Upload this index.html to the ROOT of your GitHub repository, replacing the existing index.html.
+Do not upload the ZIP itself. Keep manifest.webmanifest, sw.js, and linkora-icon.svg.
 
-This is still a browser/device-local demo. Product changes are saved in that browser's local storage and are not shared between users or devices. Real accounts and shared seller ownership require the backend integration.
+Limits in this demo:
+- Product photo: maximum 10 MB
+- Product video: maximum 20 MB
+
+Important: This is still a browser-only demo. Product details and media are stored on the current device/browser, not shared with other buyers. Browser storage quotas vary, and a 20 MB video may fail to save in this local-storage demo. For reliable 20 MB uploads visible to all users, LINKORA needs online file storage and a shared database.

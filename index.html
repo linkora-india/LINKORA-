@@ -1,55 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b75"><link rel="manifest" href="manifest.webmanifest">
-<title>LINKORA Marketplace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b75">
+<meta name="description" content="LINKORA — an open marketplace where anyone can buy and anyone can sell. Contact sellers directly on WhatsApp.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./linkora-icon.svg" type="image/svg+xml">
+<title>LINKORA — Open Buyer & Seller Marketplace</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
-header{background:#123b75;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{margin:0;font-size:26px}header small{display:block;margin-top:5px}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{background:linear-gradient(120deg,#dcecff,#fff);padding:25px;border-radius:16px;margin-bottom:18px}
-.hero h2{margin:0 0 8px;color:#123b75}.search{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:10px;font-size:16px;margin:12px 0}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.cat{background:white;border:1px solid #e0e5ee;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-weight:bold}
-.cat span{display:block;font-size:28px;margin-bottom:6px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-button{border:0;border-radius:9px;padding:12px 16px;background:#1559a8;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e5edf8;color:#123b75}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.product{background:white;border-radius:12px;padding:14px;border:1px solid #e1e6ef}
-.product .pic{font-size:45px;background:#f0f4fa;text-align:center;padding:18px;border-radius:10px}
-.product h3{margin:10px 0 5px}.muted{color:#667085;font-size:13px}
-footer{text-align:center;padding:25px;color:#667085}
-#form{display:none;background:white;padding:16px;border-radius:12px;margin:15px 0}
-#form input,#form textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd3df;border-radius:8px}
-</style></head>
+:root{--navy:#123b75;--blue:#1764b4;--ink:#172033;--muted:#667085;--line:#e1e7f0;--bg:#f4f7fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:48px;height:48px}.brand h1{margin:0;font-size:26px;letter-spacing:1px}.brand small{display:block;margin-top:4px;color:#dceaff}
+.header-note{font-size:14px;font-weight:bold}
+main{max-width:1120px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#dcecff,#fff);border:1px solid #d7e6fa;border-radius:18px;padding:25px;margin-bottom:18px}
+.hero h2{margin:0 0 8px;color:var(--navy);font-size:27px}.hero p{margin:7px 0;line-height:1.5}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{background:#fff;border:1px solid #d6e4f5;color:var(--navy);border-radius:30px;padding:7px 11px;font-size:13px;font-weight:bold}
+.search{width:100%;padding:14px;border:1px solid #ccd5e2;border-radius:11px;font-size:16px;margin:12px 0 20px;background:white}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.section-head h2{font-size:21px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
+.cat{background:white;border:1px solid var(--line);border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;font-weight:bold;color:var(--ink);min-height:94px}
+.cat span{display:block;font-size:29px;margin-bottom:7px}.cat.active{border:2px solid var(--blue);background:#edf5ff;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary{background:#e5edf8;color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}
+#listingForm{display:none;background:white;padding:18px;border:1px solid var(--line);border-radius:14px;margin:15px 0 22px}
+#listingForm h3{margin-top:0;color:var(--navy)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:bold;color:#344054}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:9px;font:inherit;background:white}
+textarea{min-height:86px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.45}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin:14px 0 30px}
+.product{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;overflow:hidden}
+.product .pic{height:145px;background:#f0f4fa;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:55px;overflow:hidden}
+.product .pic img{width:100%;height:100%;object-fit:cover}
+.product h3{margin:12px 0 5px;font-size:17px;overflow-wrap:anywhere}.price{font-size:17px;color:var(--navy);font-weight:bold}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}.contact{display:inline-block;margin-top:10px;background:#e8f7ee;color:#176b3a;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:bold}
+.empty{background:white;padding:22px;border-radius:12px;color:var(--muted);grid-column:1/-1}
+.notice{background:#fff8e7;border:1px solid #f1dfaa;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.5;margin:18px 0}
+footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:12px}
+@media(max-width:600px){main{padding:14px}.hero{padding:19px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:23px}.header-note{width:100%}}
+</style>
+</head>
 <body>
-<header><div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div><strong>Marketplace</strong></header>
+<header>
+ <div class="brand"><img src="./linkora-icon.svg" alt="LINKORA logo"><div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div></div>
+ <div class="header-note">Open Buyer &amp; Seller Marketplace</div>
+</header>
 <main>
-<section class="hero"><h2>Welcome to LINKORA</h2><p>Discover products and contact sellers directly.</p><p class="muted">Browsing is free. Seller membership can be connected later.</p></section>
-<input id="search" class="search" placeholder="Search products..." oninput="render()">
-<h2>Shop by category</h2><section class="categories" id="cats"></section>
-<div class="actions"><button onclick="document.getElementById('form').style.display='block'">＋ Post a product (demo)</button><button class="secondary" onclick="showAll()">All products</button></div>
-<section id="form"><h3>Demo product listing</h3><input id="pname" placeholder="Product name"><input id="price" placeholder="Price (₹)"><input id="seller" placeholder="Seller WhatsApp number"><textarea id="desc" placeholder="Description"></textarea><button onclick="addProduct()">Save demo listing</button></section>
-<h2>Products</h2><section class="products" id="products"></section>
-</main><footer>LINKORA demo prototype · Real accounts, shared listings and UPI payments are not connected yet.</footer>
+ <section class="hero">
+  <h2>Welcome to LINKORA</h2>
+  <p>Discover products, connect with sellers and shop directly.</p>
+  <div class="pills"><span class="pill">✓ Free browsing</span><span class="pill">✓ One account concept</span><span class="pill">✓ Direct WhatsApp contact</span></div>
+ </section>
+ <input id="search" class="search" type="search" placeholder="Search products, categories or descriptions…" aria-label="Search products">
+ <div class="section-head"><h2>Shop by category</h2><button class="secondary" id="allBtn" type="button">All categories</button></div>
+ <section class="categories" id="categories" aria-label="Product categories"></section>
+ <div class="actions"><button id="postBtn" type="button">＋ Post a product</button><button class="secondary" id="clearBtn" type="button">Clear search</button></div>
+ <section id="listingForm" aria-label="Add a product">
+  <h3>Post a product</h3>
+  <p class="hint">This starter version saves listings on this device only. Add real account and shared database services before launching publicly.</p>
+  <form id="productForm">
+   <div class="fields">
+    <div class="field"><label for="pname">Product name *</label><input id="pname" maxlength="80" required placeholder="e.g. Fresh tomatoes"></div>
+    <div class="field"><label for="price">Price (₹)</label><input id="price" maxlength="30" placeholder="e.g. 50 per kg"></div>
+    <div class="field"><label for="category">Product category *</label><select id="category" required></select></div>
+    <div class="field"><label for="seller">Seller WhatsApp number *</label><input id="seller" inputmode="tel" maxlength="20" required placeholder="e.g. 919876543210"></div>
+    <div class="field full"><label for="desc">Description</label><textarea id="desc" maxlength="500" placeholder="Product details, quantity, location, wholesale/retail…"></textarea></div>
+    <div class="field full"><label for="photo">Product photo (optional)</label><input id="photo" type="file" accept="image/*"><span class="hint">For this demo, choose a small image. It is saved only in this browser.</span></div>
+   </div>
+   <div class="actions"><button type="submit">Save product on this device</button><button class="secondary" id="cancelBtn" type="button">Cancel</button></div>
+  </form>
+ </section>
+ <div class="section-head"><h2 id="productsHeading">Products</h2><span class="muted" id="count"></span></div>
+ <section class="products" id="products"></section>
+ <div class="notice"><strong>Important:</strong> This is the working front-end starter. Real user accounts, shared product listings, seller membership payments (₹100 for 2 months), automatic membership expiry, and UPI are not connected yet. Buyers and sellers can contact each other directly; LINKORA does not collect product payments or sales commission in this planned model.</div>
+</main>
+<footer>© LINKORA · Open Buyer &amp; Seller Marketplace</footer>
 <script>
-const categories=[["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Furniture","🛋️"],["Vehicles","🚗"],["Groceries","🛒"],["Beauty","💄"],["Books","📚"],["Sports & Toys","⚽"]];
-let selected="All";
-let products=[
-{name:"Smartphone",price:"₹8,999",cat:"Mobiles",desc:"Example product listing",seller:""},
-{name:"Headphones",price:"₹1,299",cat:"Electronics",desc:"Example product listing",seller:""},
-{name:"Casual Shirt",price:"₹599",cat:"Fashion",desc:"Example product listing",seller:""},
-{name:"Study Table",price:"₹2,499",cat:"Furniture",desc:"Example product listing",seller:""},
-{name:"Grocery Pack",price:"₹499",cat:"Groceries",desc:"Example product listing",seller:""}
+const CATEGORIES=[
+ ["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Furniture","🛋️"],["Vehicles","🚗"],
+ ["Fruits","🍎"],["Vegetables","🥕"],["Kitchen Items","🍳"],["Groceries","🛒"],["Beauty & Personal Care","💄"],
+ ["Home & Living","🏠"],["Books & Stationery","📚"],["Sports & Toys","⚽"],["Agriculture","🌾"],["Wholesale","📦"],["Other","🛍️"]
 ];
-function drawCats(){document.getElementById("cats").innerHTML=categories.map(([n,e])=>`<div class="cat" onclick="filter('${n}')"><span>${e}</span>${n}</div>`).join("")}
-function filter(c){selected=c;render()}
-function showAll(){selected="All";render()}
-function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(selected==="All"||p.cat===selected)&&(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="pic">${(categories.find(c=>c[0]===p.cat)||["","🛍️"])[1]}</div><h3>${p.name}</h3><b>${p.price}</b><p class="muted">${p.cat} · ${p.desc}</p>${p.seller?`<a href="https://wa.me/${p.seller.replace(/\\D/g,'')}">Contact seller on WhatsApp</a>`:"<span class='muted'>Sample listing</span>"}</article>`).join("")||"<p>No products found.</p>"}
-function addProduct(){let n=document.getElementById("pname").value;if(!n)return alert("Enter a product name");products.unshift({name:n,price:document.getElementById("price").value||"Ask seller",cat:selected==="All"?"Electronics":selected,desc:document.getElementById("desc").value,seller:document.getElementById("seller").value});document.getElementById("form").style.display="none";render();alert("Demo listing added on this device only.")}
-drawCats();render();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
-</script></body></html>
+const KEY="linkora_products_v2";
+let selected="All", products=[];
+const $=id=>document.getElementById(id);
+function safeLoad(){try{const data=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(data)?data:[]}catch{return []}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(products));return true}catch{return false}}
+function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function drawCategories(){
+ const root=$("categories");root.replaceChildren();
+ CATEGORIES.forEach(([name,emoji])=>{const b=make("button","cat"+(selected===name?" active":""),"");b.type="button";const icon=make("span","",emoji);b.append(icon,document.createTextNode(name));b.addEventListener("click",()=>{selected=name;drawCategories();render()});root.append(b)});
+ const sel=$("category");sel.replaceChildren();CATEGORIES.forEach(([name])=>{const o=make("option","",name);o.value=name;sel.append(o)});
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=products.filter(p=>(selected==="All"||p.category===selected)&&[p.name,p.category,p.description].join(" ").toLowerCase().includes(q));
+ const root=$("products");root.replaceChildren();$("count").textContent=list.length+" listing(s)";
+ $("productsHeading").textContent=selected==="All"?"Products":selected;
+ if(!list.length){root.append(make("div","empty","No listings yet. Be the first to post a product."));return}
+ list.forEach(p=>{
+  const card=make("article","product"),pic=make("div","pic");
+  if(p.photo){const img=document.createElement("img");img.src=p.photo;img.alt=p.name;pic.append(img)}else{const found=CATEGORIES.find(c=>c[0]===p.category);pic.textContent=found?found[1]:"🛍️"}
+  card.append(pic,make("h3","",p.name),make("div","price",p.price||"Price on request"),make("p","muted",p.category+" · "+(p.description||"No description added")));
+  const digits=(p.whatsapp||"").replace(/\D/g,"");
+  if(digits.length>=8&&digits.length<=15){const a=make("a","contact","Contact seller on WhatsApp");a.href="https://wa.me/"+digits;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
+  root.append(card);
+ });
+}
+function showForm(show){$("listingForm").style.display=show?"block":"none";if(show)$("pname").focus()}
+$("postBtn").addEventListener("click",()=>showForm(true));
+$("cancelBtn").addEventListener("click",()=>showForm(false));
+$("allBtn").addEventListener("click",()=>{selected="All";drawCategories();render()});
+$("clearBtn").addEventListener("click",()=>{$("search").value="";selected="All";drawCategories();render()});
+$("search").addEventListener("input",render);
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("pname").value.trim(),whatsapp=$("seller").value.trim(),digits=whatsapp.replace(/\D/g,"");
+ if(!name){alert("Please enter the product name.");return}
+ if(digits.length<8||digits.length>15){alert("Enter a valid WhatsApp number with country code, for example 919876543210.");return}
+ let photo="";
+ const file=$("photo").files[0];
+ if(file){
+  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
+  if(file.size>900*1024){alert("Please choose an image smaller than 900 KB.");return}
+  photo=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ }
+ const item={id:Date.now().toString(),name,price:$("price").value.trim(),category:$("category").value,description:$("desc").value.trim(),whatsapp,photo};
+ products.unshift(item);
+ if(!save()){products.shift();alert("This browser storage is full. Remove a large photo or clear old demo listings.");return}
+ $("productForm").reset();showForm(false);selected="All";drawCategories();render();alert("Product saved on this device. It is not yet visible to other users.");
+});
+products=safeLoad();drawCategories();render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>

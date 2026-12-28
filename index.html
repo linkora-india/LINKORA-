@@ -1,113 +1,311 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b75"><link rel="manifest" href="manifest.webmanifest">
-<title>LINKORA Marketplace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b75">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LINKORA — Buy & Sell</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
-header{background:#123b75;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{margin:0;font-size:26px}header small{display:block;margin-top:5px}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{background:linear-gradient(120deg,#dcecff,#fff);padding:25px;border-radius:16px;margin-bottom:18px}
-.hero h2{margin:0 0 8px;color:#123b75}.search{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:10px;font-size:16px;margin:12px 0}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.cat{background:white;border:1px solid #e0e5ee;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-weight:bold}
-.cat span{display:block;font-size:28px;margin-bottom:6px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-button{border:0;border-radius:9px;padding:12px 16px;background:#1559a8;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e5edf8;color:#123b75}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.product{background:white;border-radius:12px;padding:14px;border:1px solid #e1e6ef}
-.product .pic{font-size:45px;background:#f0f4fa;text-align:center;padding:18px;border-radius:10px}
-.product h3{margin:10px 0 5px}.muted{color:#667085;font-size:13px}.product-actions{display:flex;gap:8px;margin-top:12px}.product-actions button{flex:1;padding:10px 8px}.product-actions .delete{background:#b42318}
-footer{text-align:center;padding:25px;color:#667085}
-#form{display:none;background:white;padding:16px;border-radius:12px;margin:15px 0}
-#form input,#form textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccd3df;border-radius:8px}.product-media{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px}.upload-note{font-size:12px;color:#667085;margin:2px 0 10px}
-</style></head>
+:root{--blue:#123b75;--blue2:#1559a8;--bg:#f4f6fb;--ink:#172033;--muted:#667085;--line:#e1e6ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--blue);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:27px;letter-spacing:1px}header small{display:block;margin-top:5px}
+main{max-width:1120px;margin:auto;padding:18px}
+.hero,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+.hero{background:linear-gradient(120deg,#dcecff,#fff)}.hero h2{margin:0 0 8px;color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:5px 0;background:white}
+textarea{min-height:85px;resize:vertical}button{border:0;border-radius:9px;padding:12px 16px;background:var(--blue2);color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#e5edf8;color:var(--blue)}button.danger{background:#a32626}button:disabled{opacity:.55;cursor:not-allowed}
+.muted{color:var(--muted);font-size:13px}.notice{padding:11px;border-radius:9px;background:#eef5ff;margin:10px 0}.error{background:#fff0f0;color:#8a1c1c}.success{background:#eaf8ef;color:#176534}
+.hidden{display:none!important}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px}
+.cat{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 7px;text-align:center;cursor:pointer;font-weight:bold}
+.cat span{display:block;font-size:26px;margin-bottom:5px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.product{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}
+.product .pic{height:135px;background:#eef2f8;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:48px}
+.product img{width:100%;height:100%;object-fit:cover}.product h3{margin:10px 0 5px;overflow-wrap:anywhere}
+.product a{color:var(--blue2);font-weight:bold}.product-actions{margin-top:8px}
+#authPanel{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{margin:0}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:520px){main{padding:12px}header{padding:15px 4%}.hero,.panel{padding:14px}}
+</style>
+</head>
 <body>
-<header><div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div><strong>Marketplace</strong></header>
+<header>
+ <div><h1>LINKORA</h1><small>Anyone can buy. Anyone can sell. One network.</small></div>
+ <strong>India Marketplace</strong>
+</header>
 <main>
-<section class="hero"><h2>Welcome to LINKORA</h2><p>Discover products and contact sellers directly.</p><p class="muted">Browsing is free. Seller membership can be connected later.</p></section>
-<input id="search" class="search" placeholder="Search products..." oninput="render()">
-<h2>Shop by category</h2><section class="categories" id="cats"></section>
-<div class="actions"><button onclick="openForm()">＋ Post a product (demo)</button><button class="secondary" onclick="showAll()">All products</button></div>
-<section id="form"><h3>Demo product listing</h3><input id="pname" placeholder="Product name"><input id="price" placeholder="Price (₹)"><input id="seller" placeholder="Seller WhatsApp number"><textarea id="desc" placeholder="Description"></textarea><label for="media">Product photo or video</label><input id="media" type="file" accept="image/*,video/*"><p class="upload-note">Choose one photo (up to 10 MB) or video (up to 20 MB). This demo stores files on this device only; larger files may exceed browser storage.</p><button onclick="addProduct()">Save demo listing</button></section>
-<h2>Products</h2><section class="products" id="products"></section>
-</main><footer>LINKORA demo prototype · Real accounts, shared listings and UPI payments are not connected yet.</footer>
-<script>
-const categories=[["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Furniture","🛋️"],["Vehicles","🚗"],["Groceries","🛒"],["Beauty","💄"],["Books","📚"],["Sports & Toys","⚽"],["Fruits","🍎"],["Vegetables","🥕"],["Kitchen Items","🍳"],["Wholesale","📦"]];
-let selected="All";
-const starterProducts=[
-{name:"Smartphone",price:"₹8,999",cat:"Mobiles",desc:"Example product listing",seller:""},
-{name:"Headphones",price:"₹1,299",cat:"Electronics",desc:"Example product listing",seller:""},
-{name:"Casual Shirt",price:"₹599",cat:"Fashion",desc:"Example product listing",seller:""},
-{name:"Study Table",price:"₹2,499",cat:"Furniture",desc:"Example product listing",seller:""},
-{name:"Grocery Pack",price:"₹499",cat:"Groceries",desc:"Example product listing",seller:""}
-];
-let products=[];
-let editingIndex=null;
-try {
-  const saved=localStorage.getItem("linkora_products");
-  products=saved ? JSON.parse(saved) : starterProducts;
-  if(!Array.isArray(products)) products=starterProducts;
-} catch(e) { products=starterProducts; }
+ <section class="hero">
+  <h2>Welcome to LINKORA</h2>
+  <p>Discover products and contact sellers directly on WhatsApp.</p>
+  <b>Free browsing · One account for buyers and sellers · No sales commission</b>
+ </section>
 
-function saveProducts(){localStorage.setItem("linkora_products",JSON.stringify(products));}
-function drawCats(){document.getElementById("cats").innerHTML=categories.map(([n,e])=>`<div class="cat" onclick="filter('${n}')"><span>${e}</span>${n}</div>`).join("")}
-function filter(c){selected=c;render()}
-function showAll(){selected="All";render()}
-function render(){
-  let q=document.getElementById("search").value.toLowerCase();
-  let list=products.map((p,i)=>({...p,_index:i})).filter(p=>(selected==="All"||p.cat===selected)&&(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q));
-  document.getElementById("products").innerHTML=list.map(p=>{
-    const icon=(categories.find(c=>c[0]===p.cat)||["","🛍️"])[1];
-    const phone=String(p.seller||"").replace(/\D/g,"");
-    const whatsapp=phone ? (phone.length===10 ? "91"+phone : phone) : "";
-    const mediaMarkup=p.media?(p.mediaType==="video"?`<video class="product-media" src="${p.media}" controls playsinline></video>`:`<img class="product-media" src="${p.media}" alt="Product photo">`):`<div class="pic">${icon}</div>`;
-    return `<article class="product">${mediaMarkup}<h3>${escapeHTML(p.name)}</h3><b>${escapeHTML(p.price||"Ask seller")}</b><p class="muted">${escapeHTML(p.cat||"Other")} · ${escapeHTML(p.desc||"")}</p>${whatsapp?`<a href="https://wa.me/${whatsapp}" target="_blank" rel="noopener">Contact seller on WhatsApp</a>`:"<span class='muted'>Sample listing · Add seller WhatsApp number</span>"}<div class="product-actions"><button type="button" onclick="editProduct(${p._index})">Edit</button><button type="button" class="delete" onclick="deleteProduct(${p._index})">Delete</button></div></article>`;
-  }).join("")||"<p>No products found.</p>";
+ <section class="panel" id="authPanel">
+  <h2 id="authHeading">Create your free LINKORA account</h2>
+  <div class="tabs">
+   <button type="button" id="signupTab">Register</button>
+   <button type="button" class="secondary" id="loginTab">Login</button>
+  </div>
+  <div id="signupFields">
+   <input id="fullName" autocomplete="name" placeholder="Your full name">
+   <input id="phone" autocomplete="tel" placeholder="WhatsApp number with country code (example: 919876543210)">
+  </div>
+  <input id="email" type="email" autocomplete="email" placeholder="Email address">
+  <input id="password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)">
+  <button type="button" id="authButton">Create account</button>
+  <div id="authMessage" class="notice hidden"></div>
+  <p class="muted">Use the same account to browse, buy, or sell. Keep your password private.</p>
+ </section>
+
+ <section class="panel hidden" id="accountPanel">
+  <div class="row">
+   <div><h2 id="welcomeUser">Your account</h2><p class="muted" id="membershipStatus">Checking seller membership…</p></div>
+   <div style="text-align:right"><button class="secondary" id="logoutButton">Log out</button></div>
+  </div>
+  <div id="membershipBox" class="notice hidden">
+   <b>Seller membership</b>
+   <p>Seller membership is ₹100 for 2 months. Product sales are paid directly between buyer and seller. LINKORA does not collect product payments or charge sales commission.</p>
+   <div style="border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:12px 0;background:#f8fbff">
+    <b>Pay seller membership by UPI</b>
+    <p style="font-size:22px;font-weight:bold;margin:8px 0">₹100</p>
+    <p>UPI ID: <b id="upiId">khabakhaba246@okicici</b></p>
+    <button type="button" id="copyUpi" class="secondary">Copy UPI ID</button>
+    <a id="upiPayLink" href="upi://pay?pa=khabakhaba246%40okicici&pn=LINKORA&am=100&cu=INR&tn=LINKORA%20seller%20membership%202%20months" style="display:inline-block;background:#1559a8;color:white;padding:12px 16px;border-radius:9px;text-decoration:none;font-weight:bold">Pay ₹100 with UPI app</a>
+    <p class="muted">This opens a UPI app if one is installed. Check the payee UPI ID and amount before approving payment.</p>
+   </div>
+   <p><b>Important:</b> Paying by UPI does not automatically activate membership. Your payment must be verified by LINKORA admin before seller posting is enabled. Keep your UPI transaction reference (UTR) for verification.</p>
+   <p class="muted">Never share your UPI PIN or OTP. LINKORA does not collect payments for products sold by members.</p>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Search products</h2>
+  <input id="search" placeholder="Search product name or description…">
+  <h3>Shop by category</h3>
+  <div class="categories" id="categories"></div>
+  <p class="muted" id="loadMessage">Connecting to LINKORA marketplace…</p>
+ </section>
+
+ <section class="panel hidden" id="listingPanel">
+  <h2 id="listingHeading">Post a product</h2>
+  <p class="muted">Posting is available to sellers with an active, verified membership.</p>
+  <input id="productName" placeholder="Product name">
+  <div class="row">
+   <input id="productPrice" type="number" min="0" step="0.01" placeholder="Price (₹)">
+   <select id="productCategory"></select>
+  </div>
+  <input id="productImage" type="url" placeholder="Product image URL (optional)">
+  <textarea id="productDescription" placeholder="Product description"></textarea>
+  <button id="saveProduct" type="button">Publish product</button>
+  <button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button>
+  <div id="listingMessage" class="notice hidden"></div>
+ </section>
+
+ <h2>Available products</h2>
+ <section class="products" id="products"></section>
+ <footer>LINKORA · Buyers and sellers connect directly. Always verify products and payment details before purchasing.</footer>
+</main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://gpmfibzzgdricpjtmqeh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hNolGUr5CJsnIPMD5mP02A_5rtnJASa";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const categorySeeds = [
+ ["All","🛍️"],["Mobiles","📱"],["Electronics","💻"],["Fashion","👕"],["Furniture","🛋️"],
+ ["Vehicles","🚗"],["Kitchen items","🍳"],["Fruits & vegetables","🥬"],["Groceries","🛒"],
+ ["Beauty","💄"],["Books","📚"],["Sports & toys","⚽"],["Wholesale","📦"]
+];
+let user = null, profile = null, categories = [], products = [], selectedCategory = "All", editingId = null, activeMembership = false, authMode = "signup";
+
+const $ = id => document.getElementById(id);
+const show = (id, yes=true) => $(id).classList.toggle("hidden", !yes);
+const message = (id, text, kind="notice") => { $(id).textContent=text; $(id).className="notice "+kind; show(id,true); };
+const cleanPhone = value => String(value || "").replace(/\D/g,"");
+
+function drawCategoryFilters(){
+ $("categories").innerHTML = categorySeeds.map(([name,emoji]) =>
+  `<button type="button" class="cat" data-category="${escapeHtml(name)}"><span>${emoji}</span>${escapeHtml(name)}</button>`).join("");
+ $("categories").querySelectorAll("button").forEach(btn => btn.addEventListener("click",()=>{
+  selectedCategory=btn.dataset.category; renderProducts();
+ }));
 }
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function openForm(){document.getElementById("form").style.display="block";document.getElementById("form").scrollIntoView({behavior:"smooth"});}
-function clearForm(){["pname","price","seller","desc","media"].forEach(id=>document.getElementById(id).value="");editingIndex=null;document.querySelector("#form h3").textContent="Demo product listing";document.querySelector("#form button").textContent="Save demo listing";}
-function editProduct(index){
-  const p=products[index]; if(!p)return;
-  editingIndex=index;
-  document.getElementById("pname").value=p.name||"";
-  document.getElementById("price").value=p.price||"";
-  document.getElementById("seller").value=p.seller||"";
-  document.getElementById("desc").value=p.desc||"";
-  document.querySelector("#form h3").textContent="Edit product";
-  document.querySelector("#form button").textContent="Save changes";
-  openForm();
+function drawCategorySelect(){
+ $("productCategory").innerHTML = categorySeeds.filter(x=>x[0]!=="All").map(([n])=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
 }
-function deleteProduct(index){
-  if(!confirm("Delete this product listing?"))return;
-  products.splice(index,1);saveProducts();render();
+function escapeHtml(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-async function addProduct(){
-  let n=document.getElementById("pname").value.trim();
-  if(!n)return alert("Enter a product name");
-  const file=document.getElementById("media").files[0];
-  if(file && file.type.startsWith("image/") && file.size>10*1024*1024)return alert("Please choose a photo smaller than 10 MB.");
-  if(file && file.type.startsWith("video/") && file.size>20*1024*1024)return alert("Please choose a video smaller than 20 MB.");
-  if(file && !file.type.startsWith("image/") && !file.type.startsWith("video/"))return alert("Choose an image or video file.");
-  let media=null, mediaType=null;
-  if(file){
-    media=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
-    });
-    mediaType=file.type.startsWith("video/")?"video":"image";
+function setAuthMode(mode){
+ authMode=mode;
+ $("authHeading").textContent=mode==="signup"?"Create your free LINKORA account":"Login to LINKORA";
+ $("authButton").textContent=mode==="signup"?"Create account":"Login";
+ show("signupFields",mode==="signup");
+ $("signupTab").className=mode==="signup"?"":"secondary";
+ $("loginTab").className=mode==="login"?"":"secondary";
+ show("authMessage",false);
+}
+$("signupTab").addEventListener("click",()=>setAuthMode("signup"));
+$("loginTab").addEventListener("click",()=>setAuthMode("login"));
+
+$("authButton").addEventListener("click",async()=>{
+ const email=$("email").value.trim(), password=$("password").value;
+ if(!email || !password){message("authMessage","Enter your email and password.","error");return;}
+ if(password.length<6){message("authMessage","Password must contain at least 6 characters.","error");return;}
+ $("authButton").disabled=true;
+ try{
+  if(authMode==="signup"){
+   const fullName=$("fullName").value.trim(), phone=cleanPhone($("phone").value);
+   if(!fullName || !phone){message("authMessage","Enter your name and WhatsApp number.","error");return;}
+   const {data,error}=await supabase.auth.signUp({email,password});
+   if(error) throw error;
+   if(data.user){
+    const {error:profileError}=await supabase.from("profiles").upsert({id:data.user.id,full_name:fullName,whatsapp_number:phone});
+    if(profileError) throw profileError;
+   }
+   message("authMessage",data.session?"Account created.":"Account created. Check your email to confirm, then log in.","success");
+   if(data.session) await refreshSession();
+  }else{
+   const {error}=await supabase.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await refreshSession();
   }
-  const isEditing=editingIndex!==null;
-  const old=isEditing?products[editingIndex]:{};
-  const item={name:n,price:document.getElementById("price").value.trim()||"Ask seller",cat:isEditing?(old.cat||"Electronics"):(selected==="All"?"Electronics":selected),desc:document.getElementById("desc").value.trim(),seller:document.getElementById("seller").value.trim(),media:media||old.media||"",mediaType:mediaType||old.mediaType||""};
-  if(isEditing){products[editingIndex]=item;}else{products.unshift(item);}
-  try{saveProducts();}catch(e){return alert("This photo/video is too large for this browser's storage. Please choose a smaller file.");}
-  clearForm();document.getElementById("form").style.display="none";render();
-  alert(isEditing?"Product updated on this device only.":"Demo listing added on this device only.");
+ }catch(e){message("authMessage",e.message || "Could not complete account action.","error");}
+ finally{$("authButton").disabled=false;}
+});
+
+$("logoutButton").addEventListener("click",async()=>{await supabase.auth.signOut();user=null;profile=null;activeMembership=false;updateAccountUI();});
+$("copyUpi").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText("khabakhaba246@okicici");$("copyUpi").textContent="UPI ID copied";}
+ catch(e){$("copyUpi").textContent="Copy not available — select the UPI ID above";}
+});
+async function refreshSession(){
+ const {data:{session}}=await supabase.auth.getSession();
+ user=session?.user || null;
+ if(user) await loadProfileAndMembership();
+ updateAccountUI();
+ await loadProducts();
 }
-drawCats();render();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
-</script></body></html>
+async function loadProfileAndMembership(){
+ const {data:prof,error:profErr}=await supabase.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(profErr) console.warn("Profile read:",profErr.message);
+ profile=prof || null;
+ const {data:members,error:memErr}=await supabase.from("memberships").select("status,start_date,expiry_date").eq("user_id",user.id).eq("status","active").order("expiry_date",{ascending:false}).limit(5);
+ if(memErr) console.warn("Membership read:",memErr.message);
+ const now=new Date();
+ activeMembership=(members||[]).some(m=>(!m.start_date || new Date(m.start_date)<=now) && (!m.expiry_date || new Date(m.expiry_date)>=now));
+}
+function updateAccountUI(){
+ show("authPanel",!user);show("accountPanel",!!user);show("listingPanel",!!user && activeMembership);
+ if(user){
+  $("welcomeUser").textContent="Welcome"+(profile?.full_name?" "+profile.full_name:"")+"!";
+  $("membershipStatus").textContent=activeMembership?"Seller membership active — you can post and manage products.":"Buyer account active — seller membership is not active.";
+  show("membershipBox",!activeMembership);
+ }
+}
+async function loadCategories(){
+ const {data,error}=await supabase.from("categories").select("id,name").order("name");
+ if(error) console.warn("Categories:",error.message);
+ categories=data||[];
+}
+async function loadProducts(){
+ $("loadMessage").textContent="Loading products…";
+ const {data,error}=await supabase.from("products").select("*").eq("status","active").order("created_at",{ascending:false}).limit(200);
+ if(error){
+  $("loadMessage").textContent="Products could not be loaded. Check that the products table allows public viewing.";
+  console.error(error);products=[];
+ }else{
+  products=data||[];
+  $("loadMessage").textContent=products.length?`${products.length} product(s) available.`:"No products listed yet. Be the first seller after membership activation.";
+ }
+ renderProducts();
+}
+function categoryName(p){
+ const found=categories.find(c=>c.id===p.category_id);
+ return found?.name || p.category_name || "General";
+}
+function renderProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=products.filter(p=>{
+  const cat=categoryName(p);
+  return (selectedCategory==="All" || cat.toLowerCase()===selectedCategory.toLowerCase()) &&
+   `${p.product_name||""} ${p.description||""} ${cat}`.toLowerCase().includes(q);
+ });
+ $("products").innerHTML=list.map(p=>{
+  const own=!!user && p.seller_id===user.id;
+  const phone=cleanPhone(p.whatsapp_no||"");
+  const pic=p.img?`<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.product_name)}" onerror="this.remove()">`:`<span>🛍️</span>`;
+  return `<article class="product"><div class="pic">${pic}</div><h3>${escapeHtml(p.product_name)}</h3>
+   <b>₹${escapeHtml(p.price ?? "Ask seller")}</b><p class="muted">${escapeHtml(categoryName(p))}</p>
+   <p>${escapeHtml(p.description||"")}</p>
+   ${phone?`<a target="_blank" rel="noopener" href="https://wa.me/${phone}">Contact seller on WhatsApp</a>`:"<span class='muted'>Seller contact unavailable</span>"}
+   ${own?`<div class="product-actions"><button type="button" data-edit="${escapeHtml(p.id)}">Edit</button><button type="button" class="danger" data-delete="${escapeHtml(p.id)}">Delete</button></div>`:""}
+  </article>`;
+ }).join("") || "<p>No matching products found.</p>";
+ $("products").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>startEdit(b.dataset.edit)));
+ $("products").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteProduct(b.dataset.delete)));
+}
+$("search").addEventListener("input",renderProducts);
+
+function startEdit(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ editingId=p.id;
+ $("listingHeading").textContent="Edit your product";
+ $("productName").value=p.product_name||"";
+ $("productPrice").value=p.price??"";
+ $("productDescription").value=p.description||"";
+ $("productImage").value=p.img||"";
+ $("productCategory").value=categoryName(p);
+ $("saveProduct").textContent="Save changes";show("cancelEdit",true);
+ $("listingPanel").scrollIntoView({behavior:"smooth"});
+}
+function clearListingForm(){
+ editingId=null;$("listingHeading").textContent="Post a product";
+ $("productName").value="";$("productPrice").value="";$("productDescription").value="";$("productImage").value="";
+ $("saveProduct").textContent="Publish product";show("cancelEdit",false);
+}
+$("cancelEdit").addEventListener("click",clearListingForm);
+
+async function deleteProduct(id){
+ if(!confirm("Delete this product listing?"))return;
+ const {error}=await supabase.from("products").delete().eq("id",id).eq("seller_id",user.id);
+ if(error){alert("Could not delete listing: "+error.message);return;}
+ await loadProducts();
+}
+$("saveProduct").addEventListener("click",async()=>{
+ if(!user){message("listingMessage","Please log in first.","error");return;}
+ if(!activeMembership){message("listingMessage","An active verified seller membership is required to post products.","error");return;}
+ const name=$("productName").value.trim(), price=$("productPrice").value;
+ if(!name || price===""){message("listingMessage","Enter the product name and price.","error");return;}
+ const categoryNameValue=$("productCategory").value;
+ const matched=categories.find(c=>c.name.toLowerCase()===categoryNameValue.toLowerCase());
+ const payload={product_name:name,price:Number(price),description:$("productDescription").value.trim(),
+  img:$("productImage").value.trim()||null,whatsapp_no:profile?.whatsapp_number||null,
+  seller_id:user.id,status:"active",category_id:matched?.id||null};
+ $("saveProduct").disabled=true;
+ try{
+  let result;
+  if(editingId) result=await supabase.from("products").update(payload).eq("id",editingId).eq("seller_id",user.id);
+  else result=await supabase.from("products").insert(payload);
+  if(result.error)throw result.error;
+  clearListingForm();message("listingMessage",editingId?"Product updated.":"Product published.","success");
+  await loadProducts();
+ }catch(e){message("listingMessage","Could not save product: "+e.message,"error");}
+ finally{$("saveProduct").disabled=false;}
+});
+
+async function start(){
+ drawCategoryFilters();drawCategorySelect();await loadCategories();
+ await refreshSession();
+}
+supabase.auth.onAuthStateChange(()=>{setTimeout(refreshSession,0);});
+start();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

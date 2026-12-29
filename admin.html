@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LINKORA Admin</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;margin:0;padding:18px;color:#172033}
+header{background:#1459c7;color:white;padding:18px;border-radius:12px}
+main{max-width:800px;margin:20px auto}
+button{padding:11px 16px;border:0;border-radius:8px;background:#1459c7;color:white;margin:5px;cursor:pointer}
+.reject{background:#a52b2b}
+.card{background:white;padding:16px;border-radius:12px;margin:12px 0}
+small{color:#657087}
+</style>
+</head>
+<body>
+<header>
+<h2>LINKORA Admin Panel</h2>
+<p>Review and approve seller products</p>
+</header>
+<main>
+<div id="message" class="card">Checking admin access...</div>
+<div id="products"></div>
+<button onclick="loadProducts()">Refresh products</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const PROJECT="gpmfibzzgdricpjtmqeh";
+const FUNCTION_URL="https://gpmfibzzgdricpjtmqeh.supabase.co/functions/v1/bright-handler";
+const config=JSON.parse(localStorage.getItem("linkora_public_config")||"null");
+const message=document.getElementById("message");
+const products=document.getElementById("products");
+let client;
+
+async function loadProducts(){
+ try{
+  if(!config) throw Error("Connect to LINKORA from the Seller Account page first.");
+  client=supabase.createClient(config.url,config.key);
+  const {data:{session},error}=await client.auth.getSession();
+  if(error||!session) throw Error("Please sign in to your LINKORA admin account first.");
+  message.textContent="Loading pending products...";
+  const response=await fetch(FUNCTION_URL,{
+   method:"GET",
+   headers:{
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":config.key
+   }
+  });
+  const result=await response.json();
+  if(!response.ok) throw Error(result.error||"Could not load products.");
+  products.innerHTML="";
+  if(!result.products?.length){
+   products.textContent="No pending products.";
+   message.textContent="Admin access confirmed.";
+   return;
+  }
+  result.products.forEach(p=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const title=document.createElement("h3");
+   title.textContent=p.title;
+   const details=document.createElement("p");
+   details.textContent="Price: ₹"+p.price+" | Category: "+p.category+" | Location: "+p.location;
+   const description=document.createElement("p");
+   description.textContent=p.description||"";
+   const approve=document.createElement("button");
+   approve.textContent="Approve";
+   approve.onclick=()=>review(p.id,"approve");
+   const reject=document.createElement("button");
+   reject.textContent="Reject";
+   reject.className="reject";
+   reject.onclick=()=>review(p.id,"reject");
+   card.append(title,details,description,approve,reject);
+   products.appendChild(card);
+  });
+  message.textContent="Admin access confirmed. Pending products: "+result.products.length;
+ }catch(e){message.textContent=e.message;}
+}
+
+async function review(id,decision){
+ try{
+  const {data:{session}}=await client.auth.getSession();
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":config.key,
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({product_id:id,decision})
+  });
+  const result=await response.json();
+  if(!response.ok) throw Error(result.error||"Review failed.");
+  message.textContent="Product "+decision+"d successfully.";
+  loadProducts();
+ }catch(e){message.textContent=e.message;}
+}
+loadProducts();
+</script>
+</body>
+</html>

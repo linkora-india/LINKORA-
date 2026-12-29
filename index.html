@@ -1,59 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b75">
-<meta name="description" content="LINKORA India — browse products freely and contact sellers directly.">
-<link rel="manifest" href="manifest.webmanifest"><title>LINKORA India — Buy & Sell</title>
-<style>
-:root{--blue:#123b75;--blue2:#1559a8;--bg:#f4f7fc;--ink:#172033;--muted:#667085;--line:#e1e6ef;--green:#167345}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:var(--blue);color:#fff;padding:16px max(4%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:28px;letter-spacing:1.5px}header small{display:block;margin-top:4px}.tag{font-size:13px;background:#ffffff20;padding:8px 12px;border-radius:20px}main{max-width:1120px;margin:auto;padding:18px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.hero{background:linear-gradient(120deg,#dcecff,#fff)}.hero h2{margin:0 0 8px;color:var(--blue)}.hero p{line-height:1.55}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:0}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:5px 0;background:#fff}textarea{min-height:82px}button,.button{display:inline-block;border:0;border-radius:10px;padding:12px 16px;background:var(--blue2);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0}button.secondary,.button.secondary{background:#e8eff9;color:var(--blue)}button.green,.button.green{background:var(--green)}button.danger{background:#a32626}button:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted);font-size:13px}.notice{padding:11px;border-radius:10px;background:#eef5ff;margin:10px 0}.error{background:#fff0f0;color:#8a1c1c}.success{background:#eaf8ef;color:#176534}.hidden{display:none!important}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}.cat{background:#fff;color:var(--blue);border:1px solid var(--line);padding:12px 7px}.cat span{display:block;font-size:25px;margin-bottom:5px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.product{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.pic{height:150px;background:#eef2f8;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:48px}.pic img{width:100%;height:100%;object-fit:cover}.product h3{margin:10px 0 5px;overflow-wrap:anywhere}.price{font-size:19px;font-weight:800;color:var(--blue)}.ad-slot{min-height:70px;border:1px dashed #c7d1df;border-radius:12px;padding:12px;text-align:center;color:#718096;background:#fafcff;margin:14px 0}.ad-slot small{font-size:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions a{flex:1;text-align:center;min-width:100px}footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}footer a{color:var(--blue2);margin:0 7px}.seller-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){main{padding:12px}.hero,.panel{padding:14px}.seller-grid{grid-template-columns:1fr}header{padding:14px 4%}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1769e0">
+  <meta name="description" content="LINKORA — an open buyer and seller marketplace">
+  <title>LINKORA Marketplace</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--blue:#1769e0;--green:#13834b;--ink:#172033;--muted:#657087;--bg:#f3f6fb;--line:#e2e7ef}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:76px}
+    header{background:var(--blue);color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+    h1{font-size:20px;margin:0;letter-spacing:1px}header small{opacity:.9}
+    main{max-width:1000px;margin:auto;padding:16px}.notice{background:#fff8df;border-left:4px solid #e6a700;padding:12px;border-radius:8px;font-size:13px;margin-bottom:14px}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button,.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:650;cursor:pointer}
+    .tabs button{background:white;color:var(--muted);flex:1}.tabs button.active,.primary{background:var(--blue);color:white}
+    .panel,.product{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:14px}
+    .toolbar{display:grid;grid-template-columns:1fr 160px;gap:8px;margin-bottom:14px}
+    input,select,textarea{width:100%;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font:inherit;background:white}
+    label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .product{padding:0;overflow:hidden;margin:0}.photo{height:165px;background:#e9eef6;display:grid;place-items:center;color:var(--muted)}
+    .photo img,.photo video{width:100%;height:100%;object-fit:cover}.body{padding:13px}.price{font-size:19px;font-weight:750;color:var(--green)}
+    .muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;margin-top:12px}.actions a{flex:1;text-align:center;text-decoration:none}
+    .btn{display:inline-block;text-align:center;text-decoration:none}.green{background:var(--green);color:white}.secondary{background:#edf2fa;color:var(--ink)}
+    .hidden{display:none!important}.status{font-size:12px;background:#eaf1ff;color:#164eaa;padding:5px 9px;border-radius:30px}
+    .bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:12px}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:560px){.toolbar{grid-template-columns:1fr}.actions{flex-direction:column}}
+  </style>
 </head>
 <body>
-<header><div><h1>LINKORA</h1><small>India's open buyer & seller marketplace</small></div><span class="tag">Buy freely · Sell simply</span></header>
+<header><div><h1>LINKORA</h1><small>Open Buyer & Seller Marketplace</small></div><span class="status" id="status">Demo mode</span></header>
 <main>
-<section class="hero"><h2>Welcome to LINKORA</h2><p>Discover products, compare choices and contact sellers directly. Browsing is always free — no buyer registration, login or OTP required.</p><b>Browse freely · Call sellers · Message on WhatsApp · No sales commission</b></section>
-<section class="panel"><h2>Find products</h2><input id="search" type="search" placeholder="Search products, items or descriptions…" aria-label="Search products"><h3>Shop by category</h3><div class="categories" id="categories"></div><p class="muted" id="loadMessage">Loading the marketplace…</p></section>
-<div class="ad-slot" aria-label="Advertisement space"><small>Advertisement space — ads will appear here only after advertising approval and setup.</small></div>
-<h2>Available products</h2><section class="products" id="products" aria-live="polite"></section>
-<section class="panel" id="sellerArea"><h2>Want to sell on LINKORA?</h2><p>Only sellers need to register. Seller membership is ₹100 for two months. Buyers can continue browsing without an account.</p><button id="openSeller" type="button">Become a Seller / Seller Login</button>
-<div id="sellerAuth" class="hidden"><h3 id="sellerHeading">Seller registration</h3><div class="seller-grid"><input id="sellerName" autocomplete="name" placeholder="Your full name"><input id="sellerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number"><input id="shopName" placeholder="Shop / business name (optional)"><input id="sellerCity" placeholder="City / town (optional)"></div><p class="muted">We use SMS OTP to verify seller mobile numbers. Buyers do not need to enter any details.</p><button id="sendOtp" type="button">Send seller OTP</button><div id="otpArea" class="hidden"><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit OTP"><button id="verifyOtp" type="button">Verify and continue</button><button id="resendOtp" class="secondary" type="button">Resend OTP</button></div><div id="authMsg" class="notice hidden" role="status"></div><p class="muted">Already a seller? Enter your registered mobile number and choose Seller Login below.</p><button id="sellerLoginMode" class="secondary" type="button">Seller Login</button><button id="sellerRegisterMode" class="secondary hidden" type="button">New Seller Registration</button></div>
-<div id="sellerDashboard" class="hidden"><div class="row"><div><h3 id="sellerWelcome">Seller account</h3><p id="sellerStatus" class="muted">Checking membership…</p></div><div><button id="sellerLogout" class="secondary" type="button">Seller Logout</button></div></div>
-<div id="membershipPanel" class="notice"><b>Seller membership — ₹100 / 2 months</b><p>Renew within 14 days after expiry to retain seller privileges. Listings are hidden as soon as the paid period ends. Your free public browsing does not depend on seller membership.</p><p><b>UPI ID:</b> <span id="upiText">khabakhaba246@okicici</span></p><button id="copyUpi" class="secondary" type="button">Copy UPI ID</button><a class="button" href="upi://pay?pa=khabakhaba246%40okicici&pn=LINKORA&am=100&cu=INR&tn=LINKORA%20seller%20membership">Pay ₹100 by UPI</a><p class="muted">Membership activates only after payment is verified by LINKORA. A payment screenshot or opening a UPI app does not activate it. Never share your UPI PIN or OTP.</p></div>
-<div id="sellerTools" class="hidden"><h3 id="formTitle">Post a product</h3><input id="pName" placeholder="Product name"><div class="row"><input id="pPrice" type="number" min="0" step="0.01" placeholder="Price in ₹"><select id="pCategory"></select></div><input id="pImage" type="url" placeholder="Product image URL (optional)"><textarea id="pDescription" placeholder="Describe your product"></textarea><button id="saveProduct" type="button">Publish product</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button><div id="productMsg" class="notice hidden"></div><h3>Your listings</h3><div id="myProducts"></div></div></div></section>
-<div class="ad-slot" aria-label="Advertisement space"><small>Advertisement space — no ad tracking or ad code is active yet.</small></div>
-<footer>LINKORA India · Buyers and sellers deal directly. Verify goods and payment details before purchasing.<br><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></footer>
+  <div class="notice"><b>LINKORA notice:</b> Buyers contact sellers directly. LINKORA does not collect product payments or charge sales commission. Prohibited and illegal items are not allowed.</div>
+  <nav class="tabs"><button id="browseTab" class="active" type="button">Browse market</button><button id="accountTab" type="button">Sell / My account</button></nav>
+  <section id="browseView">
+    <div class="toolbar"><input id="search" placeholder="Search products or location"><select id="category"><option>All categories</option><option>Mobiles</option><option>Vehicles</option><option>Electronics</option><option>Furniture</option><option>Fashion</option><option>Services</option><option>Other</option></select></div>
+    <div id="listingGrid" class="grid"></div>
+  </section>
+  <section id="accountView" class="hidden">
+    <div id="configNotice" class="panel">
+      <h2>Connect LINKORA database</h2>
+      <p class="muted">This starter is ready for Supabase. Until the project URL and public anon key are added, it runs in demo mode on this device only.</p>
+      <label>Supabase project URL</label><input id="supabaseUrl" placeholder="https://your-project.supabase.co">
+      <label>Supabase publishable / anon key</label><textarea id="supabaseKey" rows="3" placeholder="Paste your public anon key"></textarea>
+      <button class="btn primary" id="saveConfig">Save connection</button>
+      <p class="muted">Never paste a service-role key here. Only use the public anon/publishable key.</p>
+    </div>
+    <div id="sellerForm" class="panel">
+      <h2>Seller membership</h2><p class="muted">₹100 for 60 days. Payment is not connected in this starter; activation below is for testing only.</p>
+      <label>Your name</label><input id="sellerName" placeholder="Your name">
+      <label>Phone number</label><input id="sellerPhone" inputmode="tel" placeholder="10-digit mobile number">
+      <button class="btn primary" id="activate">Activate test membership</button>
+    </div>
+    <div id="sellerPanel" class="panel hidden">
+      <div class="row"><div><b id="welcome"></b><div class="muted" id="expiry"></div></div><button class="btn secondary" id="logout">Sign out on this device</button></div>
+      <h3>Post a product</h3>
+      <label>Product title</label><input id="title" placeholder="What are you selling?">
+      <label>Price (₹)</label><input id="price" type="number" min="0" placeholder="Price">
+      <label>Category</label><select id="postCategory"><option>Mobiles</option><option>Vehicles</option><option>Electronics</option><option>Furniture</option><option>Fashion</option><option>Services</option><option>Other</option></select>
+      <label>City / location</label><input id="location" placeholder="City or area">
+      <label>Description</label><textarea id="description" rows="3" placeholder="Condition and details"></textarea>
+      <label>Product photo (demo stores this only in this browser)</label><input id="photo" type="file" accept="image/*">
+      <button class="btn primary" id="publish" style="margin-top:14px;width:100%">Publish demo listing</button>
+    </div>
+  </section>
 </main>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL='https://gpmfibzzgdricpjtmqeh.supabase.co';
-const SUPABASE_KEY='sb_publishable_hNolGUr5CJsnIPMD5mP02A_5rtnJASa'; // Public/publishable key only. Never put a service-role key in a website.
-const db=createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id), show=(id,on=true)=>$(id).classList.toggle('hidden',!on);
-const note=(id,msg,kind='notice')=>{const e=$(id);e.textContent=msg;e.className='notice '+kind;show(id,true)};
-const digits=v=>String(v||'').replace(/\D/g,'');
-const e164=v=>{let d=digits(v);if(d.length===10)return '+91'+d;if(d.length===12&&d.startsWith('91'))return '+'+d;return null};
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seed=[['All','🛍️'],['Mobiles','📱'],['Electronics','💻'],['Fashion','👕'],['Furniture','🛋️'],['Vehicles','🚗'],['Kitchen items','🍳'],['Fruits & vegetables','🥬'],['Groceries','🛒'],['Beauty','💄'],['Books','📚'],['Sports & toys','⚽'],['Wholesale','📦']];
-let cats=[],items=[],chosen='All',seller=null,sellerProfile=null,active=false,grace=false,editing=null,mode='signup',pendingPhone=null,pendingName=null;
-function drawCats(){ $('categories').innerHTML=seed.map(([n,em])=>`<button class="cat" type="button" data-cat="${esc(n)}"><span>${em}</span>${esc(n)}</button>`).join('');$('categories').querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.cat;drawProducts()}));$('pCategory').innerHTML=seed.filter(x=>x[0]!=='All').map(([n])=>`<option>${esc(n)}</option>`).join(''); }
-function catName(p){return cats.find(c=>c.id===p.category_id)?.name||p.category_name||'General'}
-async function loadProducts(){ $('loadMessage').textContent='Loading products…';const {data,error}=await db.from('products').select('*').eq('status','active').order('created_at',{ascending:false}).limit(200);if(error){console.error(error);$('loadMessage').textContent='Products could not load. Please try again later.';items=[]}else{items=data||[];$('loadMessage').textContent=items.length?`${items.length} products available.`:'No products listed yet.'}drawProducts();if(seller)drawMyProducts(); }
-function drawProducts(){const q=$('search').value.trim().toLowerCase();let arr=items.filter(p=>(chosen==='All'||catName(p).toLowerCase()===chosen.toLowerCase())&&`${p.product_name||''} ${p.description||''} ${catName(p)}`.toLowerCase().includes(q));$('products').innerHTML=arr.map(p=>{const ph=digits(p.whatsapp_no||'');const image=p.img?`<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.product_name)}" referrerpolicy="no-referrer" onerror="this.remove()">`:'<span>🛍️</span>';const msg=encodeURIComponent(`Hello, I saw your ${p.product_name||'product'} on LINKORA. Is it available?`);return `<article class="product"><div class="pic">${image}</div><h3>${esc(p.product_name)}</h3><div class="price">₹${esc(p.price??'Ask seller')}</div><p class="muted">${esc(catName(p))}</p><p>${esc(p.description||'')}</p><div class="actions">${ph?`<a class="button green" href="tel:+${ph}">Call Seller</a><a class="button" target="_blank" rel="noopener noreferrer" href="https://wa.me/${ph}?text=${msg}">WhatsApp</a>`:'<span class="muted">Seller contact unavailable</span>'}</div></article>`}).join('')||'<p>No matching products found.</p>';}
-$('search').addEventListener('input',drawProducts);
-function authMode(m){mode=m;show('sellerRegisterMode',m==='login');show('sellerLoginMode',m==='signup');$('sellerHeading').textContent=m==='signup'?'Seller registration':'Seller login';show('shopName',m==='signup');show('sellerCity',m==='signup');show('otpArea',false);show('authMsg',false)}
-$('openSeller').addEventListener('click',()=>{show('sellerAuth',true);$('sellerAuth').scrollIntoView({behavior:'smooth'})});$('sellerLoginMode').addEventListener('click',()=>authMode('login'));$('sellerRegisterMode').addEventListener('click',()=>authMode('signup'));
-async function sendOtp(){const phone=e164($('sellerPhone').value),name=$('sellerName').value.trim();if(!phone){note('authMsg','Enter a valid 10-digit Indian mobile number.','error');return}if(mode==='signup'&&!name){note('authMsg','Enter your full name.','error');return}pendingPhone=phone;pendingName=name;try{const options=mode==='signup'?{shouldCreateUser:true,data:{full_name:name,shop_name:$('shopName').value.trim(),city:$('sellerCity').value.trim(),account_type:'seller'}}:{shouldCreateUser:false};const {error}=await db.auth.signInWithOtp({phone,options});if(error)throw error;show('otpArea',true);note('authMsg','Seller OTP sent. Enter the 6-digit code.','success')}catch(e){note('authMsg',e.message||'OTP could not be sent. Seller phone authentication and an SMS provider must be configured in Supabase.','error')}}
-$('sendOtp').addEventListener('click',sendOtp);$('resendOtp').addEventListener('click',sendOtp);
-$('verifyOtp').addEventListener('click',async()=>{const token=$('otp').value.trim();if(!pendingPhone||!/^\d{6}$/.test(token)){note('authMsg','Enter the 6-digit OTP.','error');return}try{const {data,error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});if(error)throw error;seller=data.user;if(!seller)throw new Error('Seller verification did not return an account.');const nm=pendingName||seller.user_metadata?.full_name||'LINKORA Seller';const {error:pe}=await db.from('profiles').upsert({id:seller.id,full_name:nm,whatsapp_number:digits(pendingPhone)});if(pe)throw pe;pendingPhone=null;pendingName=null;note('authMsg','Seller phone verified. Checking membership…','success');await refreshSeller()}catch(e){note('authMsg',e.message||'OTP verification failed.','error')}});
-async function refreshSeller(){const {data:{session}}=await db.auth.getSession();seller=session?.user||null;if(!seller){show('sellerDashboard',false);return}const {data:p}=await db.from('profiles').select('*').eq('id',seller.id).maybeSingle();sellerProfile=p||null;const {data:ms,error}=await db.from('memberships').select('status,start_date,expiry_date').eq('user_id',seller.id).eq('status','active').order('expiry_date',{ascending:false}).limit(5);if(error)console.warn('Membership lookup:',error.message);const now=new Date(),valid=ms||[];active=valid.some(m=>(!m.start_date||new Date(m.start_date)<=now)&&(!m.expiry_date||new Date(m.expiry_date)>=now));grace=!active&&valid.some(m=>m.expiry_date&&now>new Date(m.expiry_date)&&now<=new Date(new Date(m.expiry_date).getTime()+14*86400000));show('sellerDashboard',true);show('sellerAuth',false);$('sellerWelcome').textContent='Welcome, '+(sellerProfile?.full_name||seller.user_metadata?.full_name||'Seller');$('sellerStatus').textContent=active?'Membership active — seller tools are available.':grace?'Paid period ended. You have 14 days to renew; listings and seller tools are unavailable until payment is verified.':'No active seller membership. Pay ₹100 for two months and wait for verification.';show('sellerTools',active);show('membershipPanel',!active);if(active)await drawMyProducts()}
-$('sellerLogout').addEventListener('click',async()=>{await db.auth.signOut();seller=null;sellerProfile=null;active=false;grace=false;show('sellerDashboard',false);show('sellerAuth',false);show('openSeller',true)});
-$('copyUpi').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('khabakhaba246@okicici');$('copyUpi').textContent='UPI ID copied'}catch{$('copyUpi').textContent='Please select and copy the UPI ID above'}});
-async function drawMyProducts(){if(!seller)return;const {data,error}=await db.from('products').select('*').eq('seller_id',seller.id).order('created_at',{ascending:false});if(error){$('myProducts').textContent='Could not load your listings.';return}const mine=data||[];$('myProducts').innerHTML=mine.map(p=>`<div class="notice"><b>${esc(p.product_name)}</b> — ₹${esc(p.price)} <button type="button" data-edit="${esc(p.id)}">Edit</button><button class="danger" type="button" data-del="${esc(p.id)}">Delete</button></div>`).join('')||'<p class="muted">You have not posted any products yet.</p>';$('myProducts').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editProduct(b.dataset.edit)));$('myProducts').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.dataset.del)))}
-function editProduct(id){const p=items.find(x=>String(x.id)===String(id));if(!p)return;editing=id;$('formTitle').textContent='Edit product';$('pName').value=p.product_name||'';$('pPrice').value=p.price??'';$('pCategory').value=catName(p);$('pImage').value=p.img||'';$('pDescription').value=p.description||'';$('saveProduct').textContent='Save changes';show('cancelEdit',true);$('sellerTools').scrollIntoView({behavior:'smooth'})}
-function resetForm(){editing=null;$('formTitle').textContent='Post a product';['pName','pPrice','pImage','pDescription'].forEach(id=>$(id).value='');$('saveProduct').textContent='Publish product';show('cancelEdit',false)}$('cancelEdit').addEventListener('click',resetForm);
-async function deleteProduct(id){if(!confirm('Delete this product listing?'))return;const {error}=await db.from('products').delete().eq('id',id).eq('seller_id',seller.id);if(error){note('productMsg','Could not delete listing: '+error.message,'error');return}await loadProducts()}
-$('saveProduct').addEventListener('click',async()=>{if(!seller||!active){note('productMsg','An active, verified seller membership is required.','error');return}const name=$('pName').value.trim(),price=$('pPrice').value;if(!name||price===''){note('productMsg','Enter product name and price.','error');return}const chosenCat=cats.find(c=>c.name.toLowerCase()===$('pCategory').value.toLowerCase());const payload={product_name:name,price:Number(price),description:$('pDescription').value.trim(),img:$('pImage').value.trim()||null,whatsapp_no:sellerProfile?.whatsapp_number||digits(seller.phone),seller_id:seller.id,status:'active',category_id:chosenCat?.id||null};try{const res=editing?await db.from('products').update(payload).eq('id',editing).eq('seller_id',seller.id):await db.from('products').insert(payload);if(res.error)throw res.error;resetForm();note('productMsg','Product saved.','success');await loadProducts()}catch(e){note('productMsg','Could not save product: '+e.message,'error')}});
-async function init(){drawCats();const {data:c,error}=await db.from('categories').select('id,name').order('name');if(!error)cats=c||[];const {data:{session}}=await db.auth.getSession();if(session?.user)await refreshSeller();await loadProducts();db.auth.onAuthStateChange(()=>setTimeout(refreshSeller,0));}
-init();
+<div class="bottom">LINKORA • Direct buyer–seller connection</div>
+<script>
+const demoKey='linkora_demo_listings_v1', sellerKey='linkora_demo_seller_v1';
+const starter=[
+ {id:'d1',title:'Wooden Study Table',price:3200,category:'Furniture',location:'Delhi',description:'Strong condition, barely used.',phone:'9876543210',seller:'Amit',photo:'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=700'},
+ {id:'d2',title:'Used Smartphone 128GB',price:11500,category:'Mobiles',location:'Noida',description:'Includes box and charger.',phone:'9876543210',seller:'Amit',photo:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700'},
+ {id:'d3',title:'Laptop i5 8GB RAM',price:26500,category:'Electronics',location:'Delhi',description:'Good for study and office.',phone:'9876543210',seller:'Neha',photo:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700'}
+];
+const $=id=>document.getElementById(id);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const listings=()=>read(demoKey,starter);
+function saveListings(v){localStorage.setItem(demoKey,JSON.stringify(v))}
+function seller(){return read(sellerKey,null)}
+function expired(s){return !s||Date.now()>s.expiry}
+function render(){
+ const q=$('search').value.toLowerCase(),cat=$('category').value;
+ const items=listings().filter(x=>(cat==='All categories'||x.category===cat)&&(`${x.title} ${x.location}`.toLowerCase().includes(q)));
+ $('listingGrid').innerHTML=items.length?items.map(x=>`<article class="product"><div class="photo">${x.photo?`<img src="${x.photo}" alt="">`:'No photo'}</div><div class="body"><div class="price">₹${Number(x.price).toLocaleString('en-IN')}</div><b>${escapeHtml(x.title)}</b><div class="muted">${escapeHtml(x.category)} • ${escapeHtml(x.location)}</div><p>${escapeHtml(x.description||'')}</p><div class="actions"><a class="btn primary" href="tel:${encodeURIComponent(x.phone||'')}">Call</a><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/91${(x.phone||'').replace(/\D/g,'')}">WhatsApp</a></div></div></article>`).join(''):'<p class="muted">No listings found.</p>';
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSeller(){
+ const s=seller();$('sellerForm').classList.toggle('hidden',!!s&&!expired(s));$('sellerPanel').classList.toggle('hidden',!s||expired(s));
+ if(s&&!expired(s)){$('welcome').textContent=`Welcome, ${s.name}`;$('expiry').textContent='Demo membership expires: '+new Date(s.expiry).toLocaleDateString('en-IN')}
+ $('status').textContent=s?(expired(s)?'Membership expired':'Seller demo'):'Demo mode';
+}
+function tab(which){$('browseView').classList.toggle('hidden',which!=='browse');$('accountView').classList.toggle('hidden',which!=='account');$('browseTab').classList.toggle('active',which==='browse');$('accountTab').classList.toggle('active',which==='account');if(which==='account')renderSeller()}
+$('browseTab').onclick=()=>tab('browse');$('accountTab').onclick=()=>tab('account');
+$('search').oninput=render;$('category').onchange=render;
+$('activate').onclick=()=>{let name=$('sellerName').value.trim(),phone=$('sellerPhone').value.replace(/\D/g,'');if(!name||phone.length<10){alert('Enter your name and a valid phone number.');return}localStorage.setItem(sellerKey,JSON.stringify({name,phone,expiry:Date.now()+60*86400000}));renderSeller()};
+$('logout').onclick=()=>{localStorage.removeItem(sellerKey);renderSeller()};
+$('publish').onclick=()=>{let s=seller();if(expired(s)){alert('Demo membership is expired.');return}let title=$('title').value.trim(),price=Number($('price').value);if(!title||!price||price<0){alert('Enter a product title and valid price.');return}let file=$('photo').files[0];let photo=file?URL.createObjectURL(file):'';let a=listings();a.unshift({id:String(Date.now()),title,price,category:$('postCategory').value,location:$('location').value||'India',description:$('description').value,phone:s.phone,seller:s.name,photo});saveListings(a);$('title').value='';$('price').value='';$('description').value='';$('photo').value='';render();tab('browse');alert('Demo listing published on this device.')};
+$('saveConfig').onclick=()=>{const u=$('supabaseUrl').value.trim(),k=$('supabaseKey').value.trim();if(!u.startsWith('https://')||!k){alert('Enter your Supabase URL and public anon key.');return}localStorage.setItem('linkora_supabase_url',u);localStorage.setItem('linkora_supabase_anon',k);alert('Connection details saved locally. Database integration still needs to be enabled in the next build step.')};
+render();renderSeller();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>

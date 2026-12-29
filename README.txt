@@ -1,35 +1,36 @@
-LINKORA STARTER — IMPORTANT NOTES
+LINKORA REAL MARKETPLACE FOUNDATION
+===================================
 
-This package is a first visual/PWA prototype, not a production marketplace yet.
+This package replaces the localStorage-only demo with a Supabase-backed marketplace foundation.
+It includes:
+- Free public product browsing (no buyer login)
+- Seller mobile OTP UI through Supabase Auth
+- Shared product listings in Supabase
+- Product photo upload to Supabase Storage
+- Seller-owned product and profile access protected by RLS
+- Membership records and 14-day grace-period eligibility check
+- Pending product moderation status
+- PWA manifest and service worker for installable Android web app
 
-WHAT WORKS IN DEMO MODE
-- Responsive website layout
-- Browse sample listings, search and category filter
-- Demo seller membership lasting 60 days on this browser
-- Demo product posting on this browser
-- Call and WhatsApp links
-- PWA manifest and service worker for installable-app support
+IMPORTANT LIMITS / REQUIRED OWNER ACTIONS
+-----------------------------------------
+1. Existing public tables are NOT deleted or modified. The SQL creates separate linkora_* tables so it cannot guess or damage the old table structures.
+2. In Supabase SQL Editor, run linkora_database.sql ONCE. It is additive and safe to re-run for the objects/policies it manages.
+3. In Supabase Authentication > Providers, enable Phone and configure an SMS provider. SMS delivery may cost money. Configure OTP rate limits and CAPTCHA/abuse protection before public launch.
+4. In Supabase project settings, copy the Project URL and public publishable key (or legacy anon key) into Seller account > Connect database. NEVER use service_role/secret key in the browser.
+5. The membership payment provider is NOT integrated. The database intentionally prevents browser clients from activating memberships. A trusted server/Edge Function plus provider webhook and secret keys are required before taking ₹100 payments.
+6. Product submissions are pending moderation. An administrator must review and set status='published' using a secure admin workflow.
+7. Deploy the contents of this LINKORA folder to the existing Cloudflare Pages project. Keep the existing Supabase project and its old tables.
+8. Android: after deployment over HTTPS, open the website in Chrome on Android > menu > Install app / Add to Home screen. This is an installable PWA, not a Play Store APK.
 
-WHAT IS NOT CONNECTED YET
-- No shared online database or real user accounts
-- Listings and seller details are stored only in the current browser
-- Uploaded demo photos use temporary browser URLs and are not uploaded to a server
-- ₹100 activation is a TEST button, not a real payment
-- No admin dashboard or verified expiry enforcement yet
+BUSINESS RULES
+--------------
+- Buyers browse free and contact sellers directly via WhatsApp.
+- LINKORA does not process product payments or charge sales commissions.
+- Seller membership target: INR 100 / 2 months.
+- Membership grace period: 14 days after expiry.
+- Do not publish listings unless membership is active and within the configured grace window.
 
-NEXT BUILD STEP
-Connect this project to Supabase with secure database policies and storage.
-Do not use a Supabase service-role key in browser code. Only a public anon/publishable key may be used in a properly secured app.
-Real ₹100 payments require a payment provider and server-side verification. Do not treat a button click as proof of payment.
-
-FREE HOSTING
-You can host the static PWA on GitHub Pages. It must be served over HTTPS for service worker installation.
-On Android, open the deployed HTTPS website in Chrome and choose Install app / Add to Home screen.
-A PWA is an Android-installable web app; publishing a separate APK or Google Play Store app is a separate later step.
-
-PROJECT FILES
-index.html             Main website/app screen
-manifest.webmanifest   PWA install metadata
-sw.js                 Offline app shell
-icon.svg              App icon
-README.txt             This guide
+SECURITY
+--------
+Only the Supabase public key belongs in this browser app. Never put database passwords, service-role keys, payment secrets, SMS provider secrets, or admin credentials in these files.
